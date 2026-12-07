@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Special Surprise For You ❤️</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SCREEN 1: Pink Intro -->
+  <section id="screen-1" class="screen active">
+    <div class="intro-content">
+      <p class="fade-in-up delay-1">this one is for you...</p>
+      <h1 class="script-title fade-in-up delay-2">Happy Birthday</h1>
+      <p class="fade-in-up delay-3">to the best thing that ever happened to me</p>
+      <button class="btn-outline fade-in-up delay-4" onclick="goToScreen(2)">Open Your Surprise ✨</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: Blooming Heart Tree -->
+  <section id="screen-2" class="screen cream-bg">
+    <canvas id="treeCanvas"></canvas>
+    <div class="tree-text-box">
+      <p class="small-muted" id="tree-line-1"></p>
+      <h2 class="highlight-pink" id="tree-line-2"></h2>
+      <p class="small-muted" id="tree-line-3"></p>
+      <button id="tree-next-btn" class="btn-primary hidden" onclick="goToScreen(3)">Continue →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: Interactive Gift Box & Rose Burst -->
+  <section id="screen-3" class="screen cream-bg">
+    <div id="gift-container" class="center-box" onclick="openGiftBox()">
+      <div class="gift-box-emoji shake">🎁</div>
+      <h3 class="script-sub">For you, <span class="gf-name">Priya</span></h3>
+      <p class="tap-hint">(tap to open)</p>
+    </div>
+    <div id="rose-overlay"></div>
+  </section>
+
+  <!-- SCREEN 4: Polaroid Collage -->
+  <section id="screen-4" class="screen cream-bg">
+    <div class="collage-header">
+      <h2 class="script-heading">From me to you.</h2>
+      <p class="small-muted">This is how much I love you.</p>
+    </div>
+    <div id="polaroid-grid" class="polaroid-grid"></div>
+    <div class="collage-footer">
+      <button id="collage-next-btn" class="btn-primary hidden" onclick="goToScreen(5)">See what I built for you ✨</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 5: The Interactive Door -->
+  <section id="screen-5" class="screen dark-bg">
+    <div class="door-header">
+      <p class="tiny-caps">EVERYTHING IN HERE IS FOR YOU</p>
+      <h2>I built you a <span class="gold-text">room.</span></h2>
+      <p class="small-muted light">Walk inside. Every corner holds a piece of us.</p>
+    </div>
+
+    <div class="door-frame" onclick="openDoor()">
+      <div class="door-inside">
+        <p class="script-sub">Come in, <span class="gf-name">Priya</span>.</p>
+        <p class="tiny-text">I've been waiting to show you this.</p>
+      </div>
+      <div id="door-leaf" class="door-leaf">
+        <div class="door-sign">Tap the door to step inside ❤️</div>
+        <div class="door-knob"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 6: Scratch-Off Memory -->
+  <section id="screen-6" class="screen pink-tint-bg">
+    <div class="room-card">
+      <p class="tiny-caps">ROOM 1 • A HIDDEN MEMORY</p>
+      <h2>Our <span class="highlight-pink">photo</span></h2>
+      <p class="small-muted">A little memory hidden just for you. Rub your finger or mouse to uncover it.</p>
+
+      <div class="scratch-wrapper">
+        <img id="scratch-img" src="assets/photo1.jpg" alt="Our Memory" />
+        <canvas id="scratch-canvas" width="300" height="300"></canvas>
+      </div>
+
+      <p class="caption-text">Our first favorite moment together ❤️</p>
+      <button id="scratch-next-btn" class="btn-primary" onclick="goToScreen(7)">Keep walking →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 7: 3x3 Photo Puzzle -->
+  <section id="screen-7" class="screen pink-tint-bg">
+    <div class="room-card">
+      <p class="tiny-caps">ROOM 2 • PIECE US TOGETHER</p>
+      <h2>This photo fell <span class="highlight-pink">apart.</span></h2>
+      <p class="small-muted">Tap two tiles to swap them and put our memory back together.</p>
+
+      <div id="puzzle-board" class="puzzle-board"></div>
+      <p id="puzzle-status" class="caption-text">Tap a tile to start!</p>
+
+      <button id="puzzle-next-btn" class="btn-primary hidden" onclick="goToScreen(8)">Next room →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 8: Wax-Sealed Envelope -->
+  <section id="screen-8" class="screen pink-tint-bg">
+    <div class="center-box">
+      <h2>A letter, sealed just for <span class="highlight-pink">you</span></h2>
+      <div id="envelope" class="envelope" onclick="openEnvelope()">
+        <div class="envelope-flap"></div>
+        <div class="envelope-pocket"></div>
+        <div class="wax-seal">❤️</div>
+      </div>
+      <p class="tap-hint">Tap the wax seal to open it</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 9: The Birthday Letter + Voice Note -->
+  <section id="screen-9" class="screen pink-tint-bg">
+    <div class="letter-card">
+      <p class="tiny-caps">ROOM 3 • THE WORDS I KEPT</p>
+      <h2>I wrote you <span class="highlight-pink">this</span></h2>
+
+      <div class="letter-body" id="letter-content">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Custom Voice Note Player -->
+      <div class="voice-player">
+        <button id="play-voice-btn" class="play-btn" onclick="toggleVoice()">▶</button>
+        <div class="voice-info">
+          <span class="voice-title">Hear me say it 🎙️</span>
+          <div class="waveform" id="waveform">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <span id="voice-time" class="voice-time">0:00</span>
+        <audio id="voice-audio" src="assets/voice.mp3"></audio>
+      </div>
+
+      <button class="btn-primary" onclick="goToScreen(10)">One last room →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 10: Interactive Promises Checklist -->
+  <section id="screen-10" class="screen pink-tint-bg">
+    <div class="room-card promises-card">
+      <p class="tiny-caps">ROOM 4 • THE FINAL ROOM</p>
+      <h2>Tick the ones you'll <span class="highlight-pink">hold me to.</span></h2>
+      <p class="small-muted">Every single one of these is a promise I mean with my whole heart.</p>
+
+      <div class="promises-box" id="promises-box">
+        <h4 class="script-sub">Our Promises</h4>
+        <div id="promises-list"></div>
+        <div id="sealed-stamp" class="sealed-stamp">SEALED ❤️</div>
+      </div>
+
+      <button id="seal-btn" class="btn-primary" onclick="sealPromises()">Seal our promises</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
